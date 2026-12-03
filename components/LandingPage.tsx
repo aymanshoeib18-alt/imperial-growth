@@ -5,6 +5,7 @@ import ApplyButton from "./ApplyButton";
 import PhoneDemo from "./PhoneDemo";
 import Sixty from "./Sixty";
 import StickyCta from "./StickyCta";
+import TallyEmbed from "./TallyEmbed";
 import type { HeroProps } from "@/lib/heroes";
 import { getProof } from "@/lib/proof";
 
@@ -124,7 +125,7 @@ const PAD = "py-14 sm:py-20";
 function withAccent(text: string, word?: string) {
   if (!word) return text;
   const i = text.search(
-    new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
+    new RegExp(`(?<!\\w)${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
   );
   if (i < 0) return text;
   return (
@@ -240,6 +241,7 @@ export default function LandingPage({
   eyebrow,
   headline,
   accent,
+  promise,
   demo,
 }: HeroProps) {
   const lines = headline.split(/(?<=[.!?])\s+/);
@@ -256,7 +258,7 @@ export default function LandingPage({
           className="grain overflow-hidden bg-ink text-paper"
         >
           {/* Header lives inside the hero so the two read as one black surface. */}
-          <Header bare />
+          <Header bare ctaTo="section" />
           <div className={`${WRAP} pt-12 text-center sm:pt-20`}>
             <p className="hero-follow mx-auto max-w-md text-[11px] font-medium tracking-[0.16em] text-mute-dark uppercase sm:text-xs [--i:-2]">
               {eyebrow}
@@ -276,19 +278,24 @@ export default function LandingPage({
               ))}
             </h1>
             <p
-              className="hero-follow mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed text-pretty text-paper sm:text-lg"
+              className="hero-follow mx-auto mt-6 text-[15px] font-medium tracking-[0.01em] text-paper sm:text-base"
               style={{ "--i": lines.length } as React.CSSProperties}
             >
-              We script and run Meta ads that bring in leads only you get, and
-              set up the system that alerts you, tracks every lead and sends the
-              reminders. You make the call and close the job.
+              {promise}
+            </p>
+            <p
+              className="hero-follow mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-paper/80 sm:text-lg"
+              style={{ "--i": lines.length } as React.CSSProperties}
+            >
+              We run your Meta ads and the system that turns them into booked
+              appointments only you get. You show up and close.
             </p>
             <div
               id="hero-cta"
               className="hero-follow mt-9"
               style={{ "--i": lines.length + 1 } as React.CSSProperties}
             >
-              <ApplyButton variant="light" />
+              <ApplyButton variant="light" to="section" />
               <p className="mt-4 text-[13px] text-mute-dark">
                 Takes about a minute. US companies only.
               </p>
@@ -298,6 +305,34 @@ export default function LandingPage({
               style={{ "--i": lines.length + 2 } as React.CSSProperties}
             >
               <PhoneDemo script={demo} />
+            </div>
+          </div>
+        </section>
+
+        {/* 1b. The application form, right on the page (no extra click). */}
+        <section
+          id="apply"
+          aria-labelledby="apply-heading"
+          className="scroll-mt-4 bg-paper"
+        >
+          <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+            <div className="text-center">
+              <p className="text-[11px] font-medium tracking-[0.16em] text-mute uppercase sm:text-xs">
+                Install the system
+              </p>
+              <h2
+                id="apply-heading"
+                className="mt-4 font-serif text-[2.5rem] leading-[1.02] font-medium tracking-[-0.02em] text-balance sm:text-[3.5rem]"
+              >
+                See how it works for <em>your</em> business.
+              </h2>
+              <p className="mx-auto mt-4 max-w-md text-mute">
+                Answer a few quick questions, then pick a time for a 20-minute
+                call. Takes about a minute. US companies only.
+              </p>
+            </div>
+            <div className="mt-10">
+              <TallyEmbed />
             </div>
           </div>
         </section>
@@ -749,7 +784,7 @@ export default function LandingPage({
               data-reveal
               className="mx-auto max-w-4xl font-serif text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.0] font-medium tracking-[-0.02em] text-balance"
             >
-              See if your company <em>qualifies.</em>
+              See how it works for <em>your</em> business.
             </h2>
             <p
               data-reveal
@@ -764,7 +799,7 @@ export default function LandingPage({
               className="mt-10"
               style={{ "--i": 2 } as React.CSSProperties}
             >
-              <ApplyButton variant="light" />
+              <ApplyButton variant="light" to="section" />
               <p className="mt-4 text-[13px] text-mute-dark">
                 Takes about a minute. US companies only.
               </p>
@@ -774,7 +809,7 @@ export default function LandingPage({
         <Footer stickyPad divider />
       </div>
 
-      <StickyCta heroId="hero-cta" endId="page-end" />
+      <StickyCta heroId="hero-cta" endId="page-end" formId="apply" />
     </>
   );
 }

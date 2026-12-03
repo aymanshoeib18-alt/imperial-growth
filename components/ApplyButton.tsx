@@ -9,19 +9,26 @@ type Props = {
   variant?: "dark" | "light";
   size?: "default" | "small";
   className?: string;
+  /** "section" = scroll to the form on this page (#apply). "page" = go to /apply. */
+  to?: "page" | "section";
 };
 
-/** The one button on the site. Always goes to /apply, carrying fbclid/UTMs. */
+/**
+ * The one button on the site. On landing pages it scrolls to the form
+ * embedded on the page; elsewhere it goes to /apply, carrying fbclid/UTMs.
+ */
 export default function ApplyButton({
-  children = "See if you qualify",
+  children = "Install the system",
   variant = "dark",
   size = "default",
   className = "",
+  to = "page",
 }: Props) {
-  const href = useClientValue(
+  const pageHref = useClientValue(
     () => appendParams("/apply", getAttribution()),
     "/apply",
   );
+  const href = to === "section" ? "#apply" : pageHref;
 
   // "dark" = solid black, for light sections. "light" = solid white, for dark sections.
   const colors =
@@ -30,7 +37,7 @@ export default function ApplyButton({
       : "bg-paper text-ink hover:shadow-[0_8px_24px_-12px_rgba(255,255,255,0.35)]";
   const sizing =
     size === "small"
-      ? "h-10 gap-2 px-4 text-[12px] sm:px-5 sm:text-[13px]"
+      ? "h-10 gap-2 whitespace-nowrap px-3 text-[12px] sm:px-5 sm:text-[13px]"
       : "h-14 gap-3 px-8 text-[15px] w-full sm:w-auto";
 
   return (

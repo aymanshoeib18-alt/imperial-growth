@@ -9,15 +9,28 @@ import ApplyButton from "./ApplyButton";
 export default function Header({
   showCta = true,
   bare = false,
+  ctaTo = "page",
 }: {
   showCta?: boolean;
   bare?: boolean;
+  /** "section" on landing pages, where the form is embedded on the page. */
+  ctaTo?: "page" | "section";
 }) {
   return (
     <header role="banner" className={bare ? "text-paper" : "grain bg-ink text-paper"}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
+      {/* Logo centered; the button sits in the right-hand column. */}
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 sm:h-20 sm:px-8">
+        <span aria-hidden="true" />
         <Logo priority />
-        {showCta && <ApplyButton variant="light" size="small" />}
+        {/* Hidden on phones: the label is too long beside the centered logo,
+            and phones already get the hero button and the sticky bottom bar. */}
+        <div className="hidden justify-end sm:flex">
+          {showCta && (
+            <ApplyButton variant="light" size="small" to={ctaTo}>
+              Install the system
+            </ApplyButton>
+          )}
+        </div>
       </div>
     </header>
   );
