@@ -20,15 +20,16 @@ export type HeroProps = {
  *   Deck builder ads    → /outdoor-living
  *   Anything else       → /
  *
- * The $61K figure is real: Ali Chaudhary's sales dashboard, Aug 30 – Sep 16
- * 2026 (see lib/proof.ts). Only change it to another number you can show.
+ * One message for every route: established service businesses in general,
+ * not one niche. The $100K/month claim is Ayman's (clients scaled to $100K/m);
+ * it's a track record, not a guarantee. Back it with proof in lib/proof.ts.
  */
 const PROMISE = "No shared leads. No 12-month contract.";
 
 export const GENERAL_HERO: HeroProps = {
-  eyebrow: "For home improvement company owners",
-  headline: "The appointment system that booked $61K in 18 days.",
-  accent: "$61K",
+  eyebrow: "For established service businesses",
+  headline: "The system that's scaled service businesses to $100K/month.",
+  accent: "$100K/month",
   promise: PROMISE,
   demo: {
     lead: "Sarah M.",
@@ -38,9 +39,9 @@ export const GENERAL_HERO: HeroProps = {
 };
 
 export const WINDOW_DOOR_HERO: HeroProps = {
-  eyebrow: "For window & door company owners",
-  headline: "The appointment system that booked $61K in 18 days.",
-  accent: "$61K",
+  eyebrow: "For established service businesses",
+  headline: "The system that's scaled service businesses to $100K/month.",
+  accent: "$100K/month",
   promise: PROMISE,
   demo: {
     lead: "Sarah M.",
@@ -50,9 +51,9 @@ export const WINDOW_DOOR_HERO: HeroProps = {
 };
 
 export const OUTDOOR_LIVING_HERO: HeroProps = {
-  eyebrow: "For deck builders",
-  headline: "The appointment system that booked $61K in 18 days.",
-  accent: "$61K",
+  eyebrow: "For established service businesses",
+  headline: "The system that's scaled service businesses to $100K/month.",
+  accent: "$100K/month",
   promise: PROMISE,
   demo: {
     lead: "Mark T.",
