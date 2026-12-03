@@ -318,13 +318,13 @@ export default function LandingPage({
           <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
             <div className="text-center">
               <p className="text-[11px] font-medium tracking-[0.16em] text-mute uppercase sm:text-xs">
-                Check availability
+                Learn more
               </p>
               <h2
                 id="apply-heading"
                 className="mt-4 font-serif text-[2.5rem] leading-[1.02] font-medium tracking-[-0.02em] text-balance sm:text-[3.5rem]"
               >
-                See if your area is <em>open.</em>
+                See how it works for <em>your</em> business.
               </h2>
               <p className="mx-auto mt-4 max-w-md text-mute">
                 Answer a few quick questions, then pick a time for a 20-minute
@@ -784,7 +784,7 @@ export default function LandingPage({
               data-reveal
               className="mx-auto max-w-4xl font-serif text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.0] font-medium tracking-[-0.02em] text-balance"
             >
-              See if your area is <em>open.</em>
+              See how it works for <em>your</em> business.
             </h2>
             <p
               data-reveal
