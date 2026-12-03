@@ -9,19 +9,26 @@ type Props = {
   variant?: "dark" | "light";
   size?: "default" | "small";
   className?: string;
+  /** "section" = scroll to the form on this page (#apply). "page" = go to /apply. */
+  to?: "page" | "section";
 };
 
-/** The one button on the site. Always goes to /apply, carrying fbclid/UTMs. */
+/**
+ * The one button on the site. On landing pages it scrolls to the form
+ * embedded on the page; elsewhere it goes to /apply, carrying fbclid/UTMs.
+ */
 export default function ApplyButton({
-  children = "See if you qualify",
+  children = "See if your area is open",
   variant = "dark",
   size = "default",
   className = "",
+  to = "page",
 }: Props) {
-  const href = useClientValue(
+  const pageHref = useClientValue(
     () => appendParams("/apply", getAttribution()),
     "/apply",
   );
+  const href = to === "section" ? "#apply" : pageHref;
 
   // "dark" = solid black, for light sections. "light" = solid white, for dark sections.
   const colors =

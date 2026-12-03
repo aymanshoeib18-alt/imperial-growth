@@ -9,15 +9,22 @@ import ApplyButton from "./ApplyButton";
 export default function Header({
   showCta = true,
   bare = false,
+  ctaTo = "page",
 }: {
   showCta?: boolean;
   bare?: boolean;
+  /** "section" on landing pages, where the form is embedded on the page. */
+  ctaTo?: "page" | "section";
 }) {
   return (
     <header role="banner" className={bare ? "text-paper" : "grain bg-ink text-paper"}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
         <Logo priority />
-        {showCta && <ApplyButton variant="light" size="small" />}
+        {showCta && (
+          <ApplyButton variant="light" size="small" to={ctaTo}>
+            Check your area
+          </ApplyButton>
+        )}
       </div>
     </header>
   );

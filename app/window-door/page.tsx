@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import LandingPage from "@/components/LandingPage";
-import { GENERAL_HERO } from "@/lib/heroes";
+import { WINDOW_DOOR_HERO } from "@/lib/heroes";
 
-const hero = GENERAL_HERO;
+const hero = WINDOW_DOOR_HERO;
 
 export const metadata: Metadata = {
   title: "Window & Door Companies",
