@@ -125,7 +125,7 @@ const PAD = "py-14 sm:py-20";
 function withAccent(text: string, word?: string) {
   if (!word) return text;
   const i = text.search(
-    new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
+    new RegExp(`(?<!\\w)${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
   );
   if (i < 0) return text;
   return (
@@ -287,9 +287,8 @@ export default function LandingPage({
               className="hero-follow mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-paper/80 sm:text-lg"
               style={{ "--i": lines.length } as React.CSSProperties}
             >
-              We script and run Meta ads that bring in leads only you get, and
-              set up the system that alerts you, tracks every lead and sends the
-              reminders. You make the call and close the job.
+              We run your Meta ads and the system that turns them into booked
+              appointments only you get. You show up and close.
             </p>
             <div
               id="hero-cta"

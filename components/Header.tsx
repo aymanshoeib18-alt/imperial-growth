@@ -18,13 +18,17 @@ export default function Header({
 }) {
   return (
     <header role="banner" className={bare ? "text-paper" : "grain bg-ink text-paper"}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
+      {/* Logo centered; the button sits in the right-hand column. */}
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 sm:h-20 sm:px-8">
+        <span aria-hidden="true" />
         <Logo priority />
-        {showCta && (
-          <ApplyButton variant="light" size="small" to={ctaTo}>
-            Check your area
-          </ApplyButton>
-        )}
+        <div className="flex justify-end">
+          {showCta && (
+            <ApplyButton variant="light" size="small" to={ctaTo}>
+              Learn more
+            </ApplyButton>
+          )}
+        </div>
       </div>
     </header>
   );

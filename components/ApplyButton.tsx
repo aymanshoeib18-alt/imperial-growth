@@ -37,7 +37,7 @@ export default function ApplyButton({
       : "bg-paper text-ink hover:shadow-[0_8px_24px_-12px_rgba(255,255,255,0.35)]";
   const sizing =
     size === "small"
-      ? "h-10 gap-2 px-4 text-[12px] sm:px-5 sm:text-[13px]"
+      ? "h-10 gap-2 whitespace-nowrap px-3 text-[12px] sm:px-5 sm:text-[13px]"
       : "h-14 gap-3 px-8 text-[15px] w-full sm:w-auto";
 
   return (
