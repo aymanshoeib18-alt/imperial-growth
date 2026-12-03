@@ -318,7 +318,7 @@ export default function LandingPage({
           <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
             <div className="text-center">
               <p className="text-[11px] font-medium tracking-[0.16em] text-mute uppercase sm:text-xs">
-                Learn more
+                Install the system
               </p>
               <h2
                 id="apply-heading"

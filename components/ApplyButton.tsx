@@ -18,7 +18,7 @@ type Props = {
  * embedded on the page; elsewhere it goes to /apply, carrying fbclid/UTMs.
  */
 export default function ApplyButton({
-  children = "Learn more",
+  children = "Install the system",
   variant = "dark",
   size = "default",
   className = "",

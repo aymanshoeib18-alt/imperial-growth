@@ -22,10 +22,12 @@ export default function Header({
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 sm:h-20 sm:px-8">
         <span aria-hidden="true" />
         <Logo priority />
-        <div className="flex justify-end">
+        {/* Hidden on phones: the label is too long beside the centered logo,
+            and phones already get the hero button and the sticky bottom bar. */}
+        <div className="hidden justify-end sm:flex">
           {showCta && (
             <ApplyButton variant="light" size="small" to={ctaTo}>
-              Learn more
+              Install the system
             </ApplyButton>
           )}
         </div>
