@@ -12,8 +12,14 @@ export const META_PIXEL_ID =
 export const TALLY_FORM_URL =
   process.env.NEXT_PUBLIC_TALLY_FORM_URL || "TALLY_FORM_URL_HERE";
 
-/** GoHighLevel booking widget URL, e.g. https://api.leadconnectorhq.com/widget/booking/XXXX */
+/**
+ * Booking calendar embedded on /book. Either the Imperial CRM booking page
+ * (https://imperial-crm-nine.vercel.app/book/imperial-growth-strategy-call)
+ * or a GoHighLevel widget URL. NEXT_PUBLIC_CALENDAR_URL wins over the old name.
+ */
 export const GHL_CALENDAR_URL =
-  process.env.NEXT_PUBLIC_GHL_CALENDAR_URL || "GHL_CALENDAR_URL_HERE";
+  process.env.NEXT_PUBLIC_CALENDAR_URL ||
+  process.env.NEXT_PUBLIC_GHL_CALENDAR_URL ||
+  "GHL_CALENDAR_URL_HERE";
 
 export const isPlaceholder = (url: string) => !/^https?:\/\//.test(url);

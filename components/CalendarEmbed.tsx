@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useClientValue } from "@/lib/useClientValue";
 import { PII_PARAM_NAMES, stripPiiFromUrl } from "@/lib/pii";
 import { appendParams, getAttribution } from "@/lib/attribution";
@@ -50,12 +50,34 @@ function buildSrc(): string | null {
   });
 }
 
+const isGhl = (url: string) => /leadconnectorhq\.com|msgsndr\.com|gohighlevel\.com/.test(url);
+
 /**
- * GoHighLevel calendar. Passes name / email / phone from this page's URL
- * (sent by the Tally redirect) so the booking attaches to the same contact.
+ * Booking calendar (the Imperial CRM booking page, or a GoHighLevel widget).
+ * Passes name / email / phone from this page's URL (sent by the Tally
+ * redirect) so the booking attaches to the same contact.
  */
 export default function CalendarEmbed() {
   const src = useClientValue<string | null>(getSrc, null);
+  const [height, setHeight] = useState<number | null>(null);
+
+  // The CRM booking page reports its height and tells us when a call is booked.
+  useEffect(() => {
+    if (isPlaceholder(GHL_CALENDAR_URL) || isGhl(GHL_CALENDAR_URL)) return;
+    const origin = new URL(GHL_CALENDAR_URL).origin;
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== origin || !e.data || typeof e.data !== "object") return;
+      if (e.data.type === "crm-booking:height" && typeof e.data.height === "number") {
+        setHeight(Math.max(320, Math.min(4000, e.data.height)));
+      }
+      if (e.data.type === "crm-booking:booked" && typeof e.data.redirectUrl === "string") {
+        const target = new URL(e.data.redirectUrl, window.location.href);
+        if (target.origin === window.location.origin) window.location.assign(target.href);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   // Once the calendar has the contact details, take them out of the address
   // bar (fbclid/utm stay). Runs even if the calendar URL isn't set yet.
@@ -79,13 +101,14 @@ export default function CalendarEmbed() {
           src={src}
           title="Book your call with Imperial Growth"
           scrolling="no"
-          className="min-h-[760px] w-full overflow-hidden border-0"
+          className={`${height ? "" : "min-h-[760px] "}w-full overflow-hidden border-0`}
+          style={height ? { height } : undefined}
           id="ig-booking-widget"
         />
       ) : (
         <div className="min-h-[760px]" aria-hidden="true" />
       )}
-      <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="lazyOnload" />
+      {isGhl(GHL_CALENDAR_URL) && <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="lazyOnload" />}
     </>
   );
 }
