@@ -7,6 +7,8 @@ export type HeroProps = {
   accent: string;
   /** Short promise line under the headline. Mirrors the bottom of the ads. */
   promise: string;
+  /** Small line under the hero button. Defaults to the time/US-only note. */
+  fine?: string;
   demo: DemoScript;
 };
 
@@ -44,21 +46,22 @@ export const GENERAL_HERO: HeroProps = {
 
 export const WINDOW_DOOR_HERO: HeroProps = {
   eyebrow: "For window & door company owners",
-  headline: "More installations. Less time on marketing.",
-  accent: "Less time on marketing.",
-  promise: PROMISE,
+  headline: "In-home estimates on your calendar. Not shared leads.",
+  accent: "Not shared leads.",
+  promise: "Every lead contacted in 60 seconds. Exclusive to you. No 12-month contract.",
   demo: {
     lead: "Sarah M.",
-    service: "Window estimate",
+    service: "Window replacement estimate",
     booked: "Thu 10:00 AM",
   },
 };
 
 export const FLOORING_HERO: HeroProps = {
   eyebrow: "For flooring company owners",
-  headline: "Booked estimates on your calendar. Not shared leads.",
-  accent: "Not shared leads.",
-  promise: "Every lead contacted in 60 seconds. No 12-month contract.",
+  headline: "15 qualified appointments in 90 days. Or you don't pay.",
+  accent: "Or you don't pay.",
+  promise: "Every lead contacted in 60 seconds. Exclusive to you. No 12-month contract.",
+  fine: "Takes about a minute. US companies only. Guarantee terms on your call.",
   demo: {
     lead: "Jenna R.",
     service: "Flooring estimate",

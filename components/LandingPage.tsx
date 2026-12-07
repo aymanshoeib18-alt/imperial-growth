@@ -242,6 +242,7 @@ export default function LandingPage({
   headline,
   accent,
   promise,
+  fine = "Takes about a minute. US companies only.",
   demo,
 }: HeroProps) {
   const lines = headline.split(/(?<=[.!?])\s+/);
@@ -296,9 +297,7 @@ export default function LandingPage({
               style={{ "--i": lines.length + 1 } as React.CSSProperties}
             >
               <ApplyButton variant="dark" to="section" />
-              <p className="mt-4 text-[13px] text-mute">
-                Takes about a minute. US companies only.
-              </p>
+              <p className="mt-4 text-[13px] text-mute">{fine}</p>
             </div>
             <div
               className="hero-follow mx-auto mt-14 w-[82%] max-w-[300px] pb-14 sm:mt-16 sm:w-full sm:max-w-[320px] sm:pb-20"
@@ -776,9 +775,7 @@ export default function LandingPage({
               style={{ "--i": 2 } as React.CSSProperties}
             >
               <ApplyButton variant="dark" to="section" />
-              <p className="mt-4 text-[13px] text-mute">
-                Takes about a minute. US companies only.
-              </p>
+              <p className="mt-4 text-[13px] text-mute">{fine}</p>
             </div>
           </div>
         </section>
