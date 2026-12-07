@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import MetaPixel from "@/components/MetaPixel";
 import AttributionCapture from "@/components/AttributionCapture";
@@ -12,13 +12,6 @@ const inter = Inter({
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
 
 const description =
   "Stop paying for leads your competitors already called. We script and run Meta ads that bring in leads only you get, plus the system that alerts you, tracks every lead and sends the reminders.";
@@ -61,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorant.variable}`}
+      className={inter.variable}
       suppressHydrationWarning
     >
       <head>
