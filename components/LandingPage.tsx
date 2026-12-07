@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Header from "./Header";
 import Footer from "./Footer";
+import ApplySection from "./ApplySection";
 import ApplyButton from "./ApplyButton";
 import PhoneDemo from "./PhoneDemo";
 import Sixty from "./Sixty";
 import StickyCta from "./StickyCta";
-import TallyEmbed from "./TallyEmbed";
 import type { HeroProps } from "@/lib/heroes";
 import { getProof } from "@/lib/proof";
 
@@ -242,6 +242,7 @@ export default function LandingPage({
   headline,
   accent,
   promise,
+  fine = "Takes about a minute. US companies only.",
   demo,
 }: HeroProps) {
   const lines = headline.split(/(?<=[.!?])\s+/);
@@ -251,16 +252,16 @@ export default function LandingPage({
   return (
     <>
       <main id="main">
-        {/* 1. Hero: black, centered, live system demo underneath */}
+        {/* 1. Hero: white, centered, live system demo underneath */}
         <section
           id="hero"
           aria-labelledby="hero-heading"
-          className="grain overflow-hidden bg-ink text-paper"
+          className="overflow-hidden border-b border-line bg-paper text-ink"
         >
-          {/* Header lives inside the hero so the two read as one black surface. */}
-          <Header bare ctaTo="section" />
+          {/* Header lives inside the hero so the two read as one white surface. */}
+          <Header bare light ctaTo="section" />
           <div className={`${WRAP} pt-12 text-center sm:pt-20`}>
-            <p className="hero-follow mx-auto max-w-md text-[11px] font-medium tracking-[0.16em] text-mute-dark uppercase sm:text-xs [--i:-2]">
+            <p className="hero-follow mx-auto max-w-lg text-[13px] font-semibold tracking-[0.14em] text-ink/70 uppercase sm:text-[15px] [--i:-2]">
               {eyebrow}
             </p>
             <h1
@@ -278,13 +279,13 @@ export default function LandingPage({
               ))}
             </h1>
             <p
-              className="hero-follow mx-auto mt-6 text-[15px] font-medium tracking-[0.01em] text-paper sm:text-base"
+              className="hero-follow mx-auto mt-6 text-[15px] font-medium tracking-[0.01em] text-ink sm:text-base"
               style={{ "--i": lines.length } as React.CSSProperties}
             >
               {promise}
             </p>
             <p
-              className="hero-follow mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-paper/80 sm:text-lg"
+              className="hero-follow mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-ink/75 sm:text-lg"
               style={{ "--i": lines.length } as React.CSSProperties}
             >
               We run your Meta ads and the system that turns them into booked
@@ -295,10 +296,8 @@ export default function LandingPage({
               className="hero-follow mt-9"
               style={{ "--i": lines.length + 1 } as React.CSSProperties}
             >
-              <ApplyButton variant="light" to="section" />
-              <p className="mt-4 text-[13px] text-mute-dark">
-                Takes about a minute. US companies only.
-              </p>
+              <ApplyButton variant="dark" to="section" />
+              <p className="mt-4 text-[13px] text-mute">{fine}</p>
             </div>
             <div
               className="hero-follow mx-auto mt-14 w-[82%] max-w-[300px] pb-14 sm:mt-16 sm:w-full sm:max-w-[320px] sm:pb-20"
@@ -309,33 +308,9 @@ export default function LandingPage({
           </div>
         </section>
 
-        {/* 1b. The application form, right on the page (no extra click). */}
-        <section
-          id="apply"
-          aria-labelledby="apply-heading"
-          className="scroll-mt-4 bg-paper"
-        >
-          <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-            <div className="text-center">
-              <p className="text-[11px] font-medium tracking-[0.16em] text-mute uppercase sm:text-xs">
-                Install the system
-              </p>
-              <h2
-                id="apply-heading"
-                className="mt-4 font-serif text-[2.5rem] leading-[1.02] font-medium tracking-[-0.02em] text-balance sm:text-[3.5rem]"
-              >
-                See how it works for <em>your</em> business.
-              </h2>
-              <p className="mx-auto mt-4 max-w-md text-mute">
-                Answer a few quick questions, then pick a time for a 20-minute
-                call. Takes about a minute. US companies only.
-              </p>
-            </div>
-            <div className="mt-10">
-              <TallyEmbed />
-            </div>
-          </div>
-        </section>
+        {/* 1b. The application form, right on the page. Instant-form traffic
+            (?from=form) already answered the questions, so it gets the calendar. */}
+        <ApplySection />
 
         {/* 2. Problem: the race, with the 60 behind it */}
         <section
@@ -799,10 +774,8 @@ export default function LandingPage({
               className="mt-10"
               style={{ "--i": 2 } as React.CSSProperties}
             >
-              <ApplyButton variant="light" to="section" />
-              <p className="mt-4 text-[13px] text-mute-dark">
-                Takes about a minute. US companies only.
-              </p>
+              <ApplyButton variant="dark" to="section" />
+              <p className="mt-4 text-[13px] text-mute">{fine}</p>
             </div>
           </div>
         </section>
