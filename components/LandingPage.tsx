@@ -261,7 +261,7 @@ export default function LandingPage({
           {/* Header lives inside the hero so the two read as one white surface. */}
           <Header bare light ctaTo="section" />
           <div className={`${WRAP} pt-12 text-center sm:pt-20`}>
-            <p className="hero-follow mx-auto max-w-md text-[11px] font-medium tracking-[0.16em] text-mute uppercase sm:text-xs [--i:-2]">
+            <p className="hero-follow mx-auto max-w-lg text-[13px] font-semibold tracking-[0.14em] text-ink/70 uppercase sm:text-[15px] [--i:-2]">
               {eyebrow}
             </p>
             <h1
