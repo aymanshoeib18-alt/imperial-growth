@@ -28,7 +28,7 @@ export default function PhoneDemo({ script }: { script: DemoScript }) {
       <div role="img" aria-label={summary} className="demo relative">
         <div
           aria-hidden="true"
-          className="relative aspect-[9/18.5] w-full rounded-[2.6rem] border border-white/20 bg-[#141414] p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.04)]"
+          className="relative aspect-[9/18.5] w-full rounded-[2.6rem] border border-white/20 bg-[#141414] p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45),inset_0_0_0_1px_rgba(255,255,255,0.04)]"
         >
           <div className="relative h-full w-full overflow-hidden rounded-[2.1rem] bg-[#f4f4f2] text-left text-ink">
             {/* Status bar */}
@@ -114,7 +114,7 @@ export default function PhoneDemo({ script }: { script: DemoScript }) {
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 text-center text-[11px] tracking-[0.16em] text-mute-dark uppercase">
+      <figcaption className="mt-4 text-center text-[11px] tracking-[0.16em] text-mute uppercase">
         How every lead is tracked · Sample
       </figcaption>
     </figure>

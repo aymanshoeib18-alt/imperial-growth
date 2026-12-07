@@ -17,11 +17,15 @@ export type HeroProps = {
  *
  * Ads → routes:
  *   Window & door ads   → /window-door
+ *   Flooring ads        → /flooring
  *   Deck builder ads    → /outdoor-living
  *   Anything else       → /
  *
- * One message for every route: established service businesses in general,
- * not one niche. The $100K/month claim is Ayman's (clients scaled to $100K/m);
+ * Instant-form ending screens link to the niche page with ?from=form, which
+ * swaps the on-page Tally form for the calendar (they already qualified).
+ *
+ * Niche routes (window-door, flooring) speak to that niche, matching its ads.
+ * The general route speaks to service businesses. The $100K/month claim is Ayman's (clients scaled to $100K/m);
  * it's a track record, not a guarantee. Back it with proof in lib/proof.ts.
  */
 const PROMISE = "No shared leads. No 12-month contract.";
@@ -39,14 +43,26 @@ export const GENERAL_HERO: HeroProps = {
 };
 
 export const WINDOW_DOOR_HERO: HeroProps = {
-  eyebrow: "For established service businesses",
-  headline: "The system that's scaled service businesses to $100K/month.",
-  accent: "$100K/month",
+  eyebrow: "For window & door company owners",
+  headline: "More installations. Less time on marketing.",
+  accent: "Less time on marketing.",
   promise: PROMISE,
   demo: {
     lead: "Sarah M.",
     service: "Window estimate",
     booked: "Thu 10:00 AM",
+  },
+};
+
+export const FLOORING_HERO: HeroProps = {
+  eyebrow: "For flooring company owners",
+  headline: "Booked estimates on your calendar. Not shared leads.",
+  accent: "Not shared leads.",
+  promise: "Every lead contacted in 60 seconds. No 12-month contract.",
+  demo: {
+    lead: "Jenna R.",
+    service: "Flooring estimate",
+    booked: "Tue 2:30 PM",
   },
 };
 
