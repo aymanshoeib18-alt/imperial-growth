@@ -11,7 +11,7 @@ export default function Logo({
   onLight = false,
 }: {
   priority?: boolean;
-  /** On white: invert to black and let darken drop the (now white) background. */
+  /** On white: invert to black; brightness pushes the grey box to pure white, multiply drops it. */
   onLight?: boolean;
 }) {
   return (
@@ -24,7 +24,7 @@ export default function Logo({
         alt="Imperial Growth"
         priority={priority}
         sizes="160px"
-        className={`h-6 w-auto sm:h-8 ${onLight ? "invert mix-blend-darken" : "mix-blend-lighten"}`}
+        className={`h-6 w-auto sm:h-8 ${onLight ? "invert brightness-110 contrast-125 mix-blend-multiply" : "mix-blend-lighten"}`}
       />
     </Link>
   );
