@@ -243,6 +243,7 @@ export default function LandingPage({
   accent,
   promise,
   fine = "Takes about a minute. US companies only.",
+  calendarOnly = false,
   demo,
 }: HeroProps) {
   const lines = headline.split(/(?<=[.!?])\s+/);
@@ -310,7 +311,7 @@ export default function LandingPage({
 
         {/* 1b. The application form, right on the page. Instant-form traffic
             (?from=form) already answered the questions, so it gets the calendar. */}
-        <ApplySection />
+        <ApplySection calendarOnly={calendarOnly} />
 
         {/* 2. Problem: the race, with the 60 behind it */}
         <section

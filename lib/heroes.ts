@@ -9,6 +9,8 @@ export type HeroProps = {
   promise: string;
   /** Small line under the hero button. Defaults to the time/US-only note. */
   fine?: string;
+  /** Show only the booking calendar in #apply (no Tally questions). */
+  calendarOnly?: boolean;
   demo: DemoScript;
 };
 
@@ -49,6 +51,7 @@ export const WINDOW_DOOR_HERO: HeroProps = {
   headline: "In-home estimates on your calendar. Not shared leads.",
   accent: "Not shared leads.",
   promise: "Every lead contacted in 60 seconds. Exclusive to you. No 12-month contract.",
+  calendarOnly: true,
   demo: {
     lead: "Sarah M.",
     service: "Window replacement estimate",
@@ -62,6 +65,7 @@ export const FLOORING_HERO: HeroProps = {
   accent: "Or you don't pay.",
   promise: "Every lead contacted in 60 seconds. Exclusive to you. No 12-month contract.",
   fine: "Takes about a minute. US companies only. Guarantee terms on your call.",
+  calendarOnly: true,
   demo: {
     lead: "Jenna R.",
     service: "Flooring estimate",
