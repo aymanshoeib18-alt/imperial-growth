@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import SimplePage from "@/components/SimplePage";
-import TallyEmbed from "@/components/TallyEmbed";
+import CalendarEmbed from "@/components/CalendarEmbed";
 
 export const metadata: Metadata = {
-  title: "See if you qualify",
+  title: "Book your call",
   robots: { index: false, follow: true },
 };
 
@@ -11,11 +11,11 @@ export default function Page() {
   return (
     <SimplePage width="wide">
       <h1 className="font-serif text-4xl leading-[1.08] font-medium sm:text-5xl">
-        See if your company qualifies.
+        Pick a time for your call.
       </h1>
-      <p className="mt-4 text-mute">Takes about a minute. US companies only.</p>
+      <p className="mt-4 text-mute">20 minutes. Add your name, email and phone and you&apos;re booked. US companies only.</p>
       <div className="mt-10">
-        <TallyEmbed />
+        <CalendarEmbed />
       </div>
     </SimplePage>
   );
