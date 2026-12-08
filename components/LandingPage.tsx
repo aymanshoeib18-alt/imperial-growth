@@ -308,8 +308,7 @@ export default function LandingPage({
           </div>
         </section>
 
-        {/* 1b. The application form, right on the page. Instant-form traffic
-            (?from=form) already answered the questions, so it gets the calendar. */}
+        {/* 1b. Booking calendar, right on the page. */}
         <ApplySection />
 
         {/* 2. Problem: the race, with the 60 behind it */}
@@ -766,8 +765,8 @@ export default function LandingPage({
               className="mx-auto mt-6 max-w-md text-[17px] leading-relaxed text-pretty sm:text-lg"
               style={{ "--i": 1 } as React.CSSProperties}
             >
-              Answer a few quick questions, then pick a time for a 20-minute
-              call.
+              Pick a time for a 20-minute call. We&apos;ll walk you through how
+              it works for your business.
             </p>
             <div
               data-reveal

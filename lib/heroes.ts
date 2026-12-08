@@ -23,8 +23,7 @@ export type HeroProps = {
  *   Deck builder ads    → /outdoor-living
  *   Anything else       → /
  *
- * Instant-form ending screens link to the niche page with ?from=form, which
- * swaps the on-page Tally form for the calendar (they already qualified).
+ * Every page's #apply section is the booking calendar only (no Tally).
  *
  * Niche routes (window-door, flooring) speak to that niche, matching its ads.
  * The general route speaks to service businesses. The $100K/month claim is Ayman's (clients scaled to $100K/m);
