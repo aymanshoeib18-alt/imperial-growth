@@ -9,19 +9,22 @@ export type DemoScript = {
   lead: string; // e.g. "Sarah M."
   service: string; // e.g. "Estimate request"
   booked: string; // e.g. "Thu 10:00 AM"
+  /** Where the lead came from. Defaults to "your Meta ad". */
+  source?: string;
 };
 
 const STAGES = ["New", "Called", "Booked", "Won"];
 
 export default function PhoneDemo({ script }: { script: DemoScript }) {
   const first = script.lead.split(" ")[0];
+  const source = script.source ?? "your Meta ad";
   const activity = [
-    { step: "a1", time: "9:02 AM", text: "New lead from your Meta ad" },
+    { step: "a1", time: "9:02 AM", text: `New lead from ${source}` },
     { step: "a2", time: "9:03 AM", text: `You called ${first}` },
     { step: "a3", time: "9:09 AM", text: `Booked · ${script.booked}` },
     { step: "a4", time: "Wed", text: `Reminder sent to ${first} automatically` },
   ];
-  const summary = `Demo of the lead system: a new lead from your Meta ad, ${script.lead}, triggers an instant alert. You call, the appointment is booked for ${script.booked}, a reminder goes out automatically, and the lead moves through your pipeline from new to won.`;
+  const summary = `Demo of the lead system: a new lead from ${source}, ${script.lead}, triggers an instant alert. You call, the appointment is booked for ${script.booked}, a reminder goes out automatically, and the lead moves through your pipeline from new to won.`;
 
   return (
     <figure className="mx-auto w-full max-w-[300px] sm:max-w-[320px]">
@@ -56,7 +59,7 @@ export default function PhoneDemo({ script }: { script: DemoScript }) {
                 <p className="mt-1.5 text-[13px] leading-snug font-semibold">
                   {script.lead} · {script.service}
                 </p>
-                <p className="text-[12px] text-ink/60">From your Meta ad · Tap to call</p>
+                <p className="text-[12px] text-ink/60">From {source} · Tap to call</p>
               </div>
             </div>
 

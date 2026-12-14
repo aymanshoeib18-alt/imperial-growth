@@ -375,20 +375,3 @@ details[open] .faq-icon-v {
     transform: none !important;
   }
 }
-
-/* ---------- /flooring-leads (pay-per-lead, matches the yellow ads) ---------- */
-.ppl-display {
-  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0;
-}
-.ppl-mark {
-  background: #ffe100;
-  padding: 0.04em 0.14em 0;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-.font-marker {
-  font-family: var(--font-marker), "Comic Sans MS", cursive;
-}
