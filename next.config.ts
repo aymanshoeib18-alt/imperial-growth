@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
       { source: "/onboarding", destination: "/onboarding.html" },
     ];
   },
+  // The pay-per-lead flooring page lives on the homepage now.
+  async redirects() {
+    return [{ source: "/flooring-leads", destination: "/", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

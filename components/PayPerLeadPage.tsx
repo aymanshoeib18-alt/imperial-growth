@@ -5,7 +5,7 @@ import ApplyButton from "./ApplyButton";
 import StickyCta from "./StickyCta";
 
 /* ------------------------------------------------------------------ */
-/* Pay-per-lead offer for flooring contractors (/flooring-leads).      */
+/* Pay-per-lead offer for flooring contractors (homepage, /).      */
 /* Mirrors the yellow / navy / whiteboard / living-room ads:           */
 /*   "Sick of Angi & HomeAdvisor?" · "We pay for the ads. You pay only */
 /*   for the leads you get." · "$0 retainer · never shared · no BS"    */
