@@ -360,8 +360,8 @@ export default function PayPerLeadPage() {
               className="mx-auto mt-8 max-w-xl text-center text-[17px] leading-relaxed text-white/85 sm:text-lg"
               style={{ "--i": 2 } as React.CSSProperties}
             >
-              One flat price per lead. You know exactly what every lead costs
-              before you start.
+              No retainer, no ad spend, no contract. You know exactly what
+              every lead costs before you start.
             </p>
           </div>
         </section>
