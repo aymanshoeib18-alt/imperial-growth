@@ -248,8 +248,8 @@ function StepIcon({ name }: { name: (typeof steps)[number]["icon"] }) {
 
 const CTA = "Get flooring leads";
 const fine = "Pick a time for a 20-minute call. US flooring contractors only.";
-const accent = "Pay per lead.";
-const lines = ["Flooring contractors:", "Pay per lead."];
+const accent = "Pay per qualified lead.";
+const lines = ["Flooring contractors:", "Pay per qualified lead."];
 const demo = {
   lead: "Jenna R.",
   service: "Flooring estimate",
@@ -334,7 +334,7 @@ export default function PayPerLeadPage() {
         >
           <div className={`${WRAP} ${PAD}`}>
             <SectionHead id="pricing" label="Pricing" dark>
-              Pay per <em>qualified</em> lead.
+              One flat price per <em>lead</em>.
             </SectionHead>
             <dl
               data-reveal
