@@ -12,10 +12,13 @@ export default function StickyCta({
   heroId,
   endId,
   formId,
+  label,
 }: {
   heroId: string;
   endId: string;
   formId?: string;
+  /** Button text; defaults to ApplyButton's own label. */
+  label?: string;
 }) {
   const [show, setShow] = useState(false);
 
@@ -41,7 +44,9 @@ export default function StickyCta({
       inert={!show}
       className="sticky-cta fixed inset-x-0 bottom-0 z-40 border-t border-line-dark bg-ink/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden"
     >
-      <ApplyButton variant="light" className="h-12! w-full" to={formId ? "section" : "page"} />
+      <ApplyButton variant="light" className="h-12! w-full" to={formId ? "section" : "page"}>
+        {label}
+      </ApplyButton>
     </div>
   );
 }

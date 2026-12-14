@@ -18,7 +18,7 @@ type Props = {
  * embedded on the page; elsewhere it goes to /apply, carrying fbclid/UTMs.
  */
 export default function ApplyButton({
-  children = "Install the system",
+  children,
   variant = "dark",
   size = "default",
   className = "",
@@ -60,7 +60,7 @@ export default function ApplyButton({
       onClick={onClick}
       className={`btn inline-flex items-center justify-center font-medium tracking-[0.01em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${colors} ${sizing} ${className}`}
     >
-      <span>{children}</span>
+      <span>{children ?? "Install the system"}</span>
       <span aria-hidden="true" className="btn-arrow">
         →
       </span>

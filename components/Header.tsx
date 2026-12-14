@@ -11,6 +11,7 @@ export default function Header({
   bare = false,
   ctaTo = "page",
   light = false,
+  ctaLabel = "Install the system",
 }: {
   showCta?: boolean;
   bare?: boolean;
@@ -18,6 +19,7 @@ export default function Header({
   ctaTo?: "page" | "section";
   /** Black logo and button, for the white hero. */
   light?: boolean;
+  ctaLabel?: string;
 }) {
   return (
     <header role="banner" className={bare ? (light ? "text-ink" : "text-paper") : "grain bg-ink text-paper"}>
@@ -30,7 +32,7 @@ export default function Header({
         <div className="hidden justify-end sm:flex">
           {showCta && (
             <ApplyButton variant={light ? "dark" : "light"} size="small" to={ctaTo}>
-              Install the system
+              {ctaLabel}
             </ApplyButton>
           )}
         </div>
