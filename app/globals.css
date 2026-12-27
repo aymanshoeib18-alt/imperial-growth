@@ -347,6 +347,19 @@ details[open] .faq-icon-v {
   }
 }
 
+/* ---------- Homepage quiz ---------- */
+@keyframes quiz-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.quiz-step {
+  animation: quiz-fade 200ms var(--ease-out-soft) both;
+}
+
 /* ---------- Mobile sticky CTA ---------- */
 .sticky-cta {
   transition: transform 300ms var(--ease-out-soft);
