@@ -4,7 +4,7 @@ import Footer from "./Footer";
 import ApplyButton from "./ApplyButton";
 import StickyCta from "./StickyCta";
 import QuizCard from "./QuizCard";
-import { PACKS, PRICE_PER_LEAD } from "@/lib/quiz";
+import { PACKS } from "@/lib/quiz";
 
 const WRAP = "mx-auto w-full max-w-[1152px] px-5 lg:px-8";
 const PAD = "py-14 lg:py-20";
@@ -78,7 +78,8 @@ export default function FlooringHome() {
                 id="hero-heading"
                 className="mt-3 font-serif text-[34px] leading-[1.06] tracking-[-0.035em] text-balance lg:mt-5 lg:text-[60px] lg:leading-[1.02]"
               >
-                Get homeowners who want new floors. <em>$100 a lead.</em>
+                Get homeowners who want new floors.{" "}
+                <strong className="hero-price">$100 a lead.</strong>
               </h1>
               <p className="mx-auto mt-2.5 max-w-xl text-[16px] leading-[1.45] text-pretty text-ink/80 lg:mx-0 lg:mt-4 lg:text-[18px]">
                 We run the ads in your area and send each lead only to you. No retainer, no ad spend, no contract. Just prepay for 20, 30 or 50 leads.
@@ -120,22 +121,17 @@ export default function FlooringHome() {
               id="pricing-heading"
               className="text-center font-serif text-[2rem] leading-[1.08] tracking-[-0.03em] text-balance lg:text-[2.75rem]"
             >
-              $100 a lead. <em>That&apos;s the whole price.</em>
+              Prepaid packs. <em>That&apos;s the whole offer.</em>
             </h2>
-            <dl data-reveal className="mx-auto mt-10 max-w-2xl border-t border-line-dark lg:mt-12">
+            <ul data-reveal className="mx-auto mt-10 max-w-2xl border-t border-line-dark lg:mt-12">
               {PACKS.map((n) => (
-                <div key={n} className="flex items-baseline justify-between gap-6 border-b border-line-dark py-5 lg:py-6">
-                  <dt className="text-[12px] font-medium tracking-[0.16em] text-mute-dark uppercase lg:text-sm">
-                    {n} leads
-                  </dt>
-                  <dd className="font-serif text-[2rem] leading-none tracking-[-0.02em] lg:text-[2.75rem]">
-                    ${(n * PRICE_PER_LEAD).toLocaleString("en-US")}
-                  </dd>
-                </div>
+                <li key={n} className="border-b border-line-dark py-5 font-serif text-[2rem] leading-none tracking-[-0.02em] lg:py-6 lg:text-[2.75rem]">
+                  {n} leads
+                </li>
               ))}
-            </dl>
+            </ul>
             <p data-reveal className="mx-auto mt-8 max-w-xl text-center text-[16px] leading-relaxed text-white/85 lg:text-lg">
-              Paid upfront. $0 retainer. $0 ad spend. No contract.
+              Paid upfront. No retainer, no ad spend, no contract.
             </p>
 
             <div data-reveal className="mx-auto mt-12 max-w-2xl border-t border-line-dark pt-10">

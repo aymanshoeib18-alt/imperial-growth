@@ -27,7 +27,7 @@ const QUESTIONS = [
 const DECLINE_COPY: Record<Decline, { heading: string; body: string }> = {
   revenue: {
     heading: "We're not the right fit yet.",
-    body: "Our smallest pack is $2,000 upfront. Under $20K a month, that's a big bet on one thing, and we'd rather not sell it to you. Come back when you're past $20K and we'll talk.",
+    body: "Our packs are paid upfront. Under $20K a month, that's a big bet on one thing, and we'd rather not sell it to you. Come back when you're past $20K and we'll talk.",
   },
   type: {
     heading: "This one's just for flooring.",

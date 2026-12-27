@@ -1,5 +1,4 @@
 /** Homepage quiz: questions, values and the qualification rule. */
-export const PRICE_PER_LEAD = 100;
 export const PACKS = [20, 30, 50] as const;
 
 /** Sent to the CRM word for word. Its rule matches this exact text. */
@@ -34,9 +33,8 @@ export const PACK_OPTIONS: Option[] = [
   ...PACKS.map((n) => ({
     value: `${n} leads`,
     label: `${n} leads`,
-    hint: `$${(n * PRICE_PER_LEAD).toLocaleString("en-US")}`,
   })),
-  { value: "Not sure yet", label: "Not sure yet", hint: "We'll sort it out on the call" },
+  { value: "Not sure yet", label: "Not sure yet" },
 ];
 
 export type Decline = "type" | "revenue";

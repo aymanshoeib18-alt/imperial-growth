@@ -76,6 +76,11 @@ h2 em {
   font-weight: 700;
   color: color-mix(in srgb, currentColor 50%, transparent);
 }
+/* Hero price stays full black and heavier than the muted accent style. */
+h1 .hero-price {
+  font-weight: 800;
+  color: var(--color-ink);
+}
 
 /* Hero: lines rise one after another, then the rest follows */
 /* Starts at 0.01, not 0: visually the same, but Chrome then counts the
