@@ -11,7 +11,7 @@ const PAD = "py-14 lg:py-20";
 const steps = [
   {
     title: "Claim your area.",
-    body: "Tell us the cities or zip codes you install in — we only work with one contractor per area.",
+    body: "Tell us the cities or zip codes you install in. We only work with one contractor per area.",
   },
   {
     title: "We run the ads.",
@@ -19,22 +19,26 @@ const steps = [
   },
   {
     title: "You get exclusive leads.",
-    body: "Name, number, and project details sent straight to you — never shared with other contractors. You only pay per qualified lead.",
+    body: "Name, number, and project details sent straight to you. Never shared with other contractors. You only pay per qualified lead.",
   },
 ];
 
-const pillars = [
+const systemSteps = [
   {
-    title: "Only pay per qualified lead.",
-    body: "You pay for homeowners who want new floors, sent only to you.",
+    title: "Targeted ads, our spend.",
+    body: "We run homeowner ads in your area and pay for them ourselves.",
   },
   {
-    title: "Zero ad spend, retainer, or contract.",
-    body: "We run the ads in your area. You don't pay for ad spend, and there's nothing monthly to sign.",
+    title: "We qualify each homeowner.",
+    body: "A lead has to be a homeowner in your area who wants new floors and asked for an in-home estimate.",
   },
   {
-    title: "Exclusive leads, never shared.",
-    body: "Each lead goes to one contractor. This is not a shared lead site like Angi or Thumbtack.",
+    title: "Exclusive to you.",
+    body: "Every qualified lead is sent only to you. Never shared with other contractors.",
+  },
+  {
+    title: "Pay per qualified lead.",
+    body: "No retainer. No contract. You pay only for the qualified leads you get.",
   },
 ];
 
@@ -100,7 +104,7 @@ export default function FlooringHome() {
                 <strong className="hero-offer">Only pay per qualified lead.</strong>
               </h1>
               <p className="mx-auto mt-2.5 max-w-xl text-[16px] leading-[1.45] text-pretty text-ink/80 lg:mx-0 lg:mt-4 lg:text-[18px]">
-                We run the ads in your area. You only pay per qualified lead, and you don&apos;t pay for ad spend — no retainer, no contract. Every lead is exclusive to you, never shared.
+                We run the ads in your area. You only pay per qualified lead, and you don&apos;t pay for ad spend. No retainer, no contract. Every lead is exclusive to you, never shared.
               </p>
               <p className="mt-2 text-[13px] text-mute">
                 Your call is with Ayman, who runs Imperial Growth with his partner Omar.
@@ -133,25 +137,26 @@ export default function FlooringHome() {
           </div>
         </section>
 
-        <section aria-labelledby="offer-heading" className="grain bg-ink text-paper">
+        <section aria-labelledby="system-heading" className="grain bg-ink text-paper">
           <div className={`${WRAP} ${PAD}`}>
             <h2
-              id="offer-heading"
+              id="system-heading"
               className="text-center font-serif text-[2rem] leading-[1.08] tracking-[-0.03em] text-balance lg:text-[2.75rem]"
             >
-              This is not a <em>lead site.</em>
+              How the system <em>works</em>
             </h2>
             <p data-reveal className="mx-auto mt-5 max-w-xl text-center text-[16px] leading-relaxed text-white/85 lg:text-lg">
-              You only pay per qualified lead. You don&apos;t pay for ad spend. You don&apos;t share leads.
+              Targeted ads, qualification, and exclusive delivery, from the first click to the lead on your phone.
             </p>
-            <ul className="mx-auto mt-10 grid max-w-4xl gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-10">
-              {pillars.map((p, i) => (
-                <li key={p.title} data-reveal style={{ "--i": i } as CSSProperties}>
-                  <h3 className="font-serif text-[1.35rem] leading-tight">{p.title}</h3>
-                  <p className="mt-2 text-[16px] leading-relaxed text-white/80 lg:text-[17px]">{p.body}</p>
+            <ol className="mx-auto mt-10 grid max-w-4xl gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-10">
+              {systemSteps.map((s, i) => (
+                <li key={s.title} data-reveal style={{ "--i": i } as CSSProperties}>
+                  <p className="text-[13px] font-semibold tracking-[0.14em] text-mute-dark uppercase">0{i + 1}</p>
+                  <h3 className="mt-3 font-serif text-[1.35rem] leading-tight">{s.title}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-white/80 lg:text-[17px]">{s.body}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
 
             <div data-reveal className="mx-auto mt-12 max-w-2xl border-t border-line-dark pt-10">
               <h3 className="text-center font-serif text-[1.5rem] leading-tight lg:text-[1.85rem]">
