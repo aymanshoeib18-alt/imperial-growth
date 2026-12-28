@@ -4,15 +4,12 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type Ref } from "react";
 import { appendParams, getAttribution } from "@/lib/attribution";
 import {
-  PACK_OPTIONS,
   RADIUS,
   REVENUE,
   TYPES,
-  declineReason,
   isEmail,
   isUsPhone,
   isZip,
-  type Decline,
   type Option,
 } from "@/lib/quiz";
 
@@ -20,29 +17,16 @@ const QUESTIONS = [
   "What kind of flooring business do you run?",
   "What do you bring in a month, on average?",
   "Where do you install?",
-  "How many leads do you want to start with?",
-  "You're a fit. Who's the call with?",
+  "Who's the call with?",
 ] as const;
 
-const DECLINE_COPY: Record<Decline, { heading: string; body: string }> = {
-  revenue: {
-    heading: "We're not the right fit yet.",
-    body: "Our packs are paid upfront. Under $20K a month, that's a big bet on one thing, and we'd rather not sell it to you. Come back when you're past $20K and we'll talk.",
-  },
-  type: {
-    heading: "This one's just for flooring.",
-    body: "Right now we only get leads for flooring contractors in the US. Thanks for checking us out.",
-  },
-};
-
-type Step = 1 | 2 | 3 | 4 | 5;
+type Step = 1 | 2 | 3 | 4;
 
 type Answers = {
   type?: string;
   revenue?: string;
   zip: string;
   radius?: string;
-  pack?: string;
   name: string;
   email: string;
   phone: string;
@@ -86,7 +70,6 @@ export default function QuizCard() {
 
   const [step, setStep] = useState<Step>(1);
   const [answers, setAnswers] = useState<Answers>(EMPTY);
-  const [decline, setDecline] = useState<Decline | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [zipError, setZipError] = useState(false);
   const [nameError, setNameError] = useState(false);
@@ -96,7 +79,7 @@ export default function QuizCard() {
   const [submitError, setSubmitError] = useState(false);
   const [fadeKey, setFadeKey] = useState(0);
 
-  const progress = decline ? 100 : step * 20;
+  const progress = step * 25;
 
   useEffect(() => {
     const onShow = () => setSending(false);
@@ -118,7 +101,7 @@ export default function QuizCard() {
         block: "start",
       });
     }
-  }, [step, decline, fadeKey]);
+  }, [step, fadeKey]);
 
   async function flashThen(next: () => void) {
     if (advancing.current) return;
@@ -130,27 +113,16 @@ export default function QuizCard() {
     advancing.current = false;
   }
 
-  function goTo(next: Step) {
-    setDecline(null);
-    setStep(next);
-  }
-
   async function chooseType(value: string) {
     setFlash(value);
     setAnswers((a) => ({ ...a, type: value }));
-    await flashThen(() => {
-      if (declineReason({ type: value })) setDecline("type");
-      else goTo(2);
-    });
+    await flashThen(() => setStep(2));
   }
 
   async function chooseRevenue(value: string) {
     setFlash(value);
     setAnswers((a) => ({ ...a, revenue: value }));
-    await flashThen(() => {
-      if (declineReason({ type: answers.type, revenue: value })) setDecline("revenue");
-      else goTo(3);
-    });
+    await flashThen(() => setStep(3));
   }
 
   async function chooseRadius(value: string) {
@@ -162,7 +134,7 @@ export default function QuizCard() {
       return;
     }
     setZipError(false);
-    await flashThen(() => goTo(4));
+    await flashThen(() => setStep(4));
   }
 
   async function onZipChange(raw: string) {
@@ -171,32 +143,12 @@ export default function QuizCard() {
     if (zipError && isZip(zip)) setZipError(false);
     if (isZip(zip) && answers.radius) {
       setFlash(answers.radius);
-      await flashThen(() => goTo(4));
+      await flashThen(() => setStep(4));
     }
-  }
-
-  async function choosePack(value: string) {
-    setFlash(value);
-    setAnswers((a) => ({ ...a, pack: value }));
-    await flashThen(() => goTo(5));
   }
 
   function goBack() {
     setFlash(null);
-    if (decline === "type") {
-      setAnswers((a) => ({ ...a, type: undefined }));
-      setDecline(null);
-      setStep(1);
-      setFadeKey((k) => k + 1);
-      return;
-    }
-    if (decline === "revenue") {
-      setAnswers((a) => ({ ...a, revenue: undefined }));
-      setDecline(null);
-      setStep(2);
-      setFadeKey((k) => k + 1);
-      return;
-    }
     if (step > 1) {
       setStep((s) => (s - 1) as Step);
       setFadeKey((k) => k + 1);
@@ -237,7 +189,6 @@ export default function QuizCard() {
           revenue: answers.revenue,
           zip: answers.zip,
           radius: answers.radius,
-          pack: answers.pack,
           name: answers.name.trim(),
           email: answers.email.trim(),
           phone: answers.phone.trim(),
@@ -269,225 +220,192 @@ export default function QuizCard() {
       ref={cardRef}
       className="scroll-mt-4 rounded-2xl border border-line bg-paper p-[18px_16px] shadow-[0_12px_40px_-18px_rgba(10,10,10,0.28)] lg:p-7"
     >
-      {decline ? (
-        <div key={`decline-${fadeKey}`} className="quiz-step">
-          <h2
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-center text-[22px] leading-snug font-bold tracking-[-0.03em] outline-none"
-          >
-            {DECLINE_COPY[decline].heading}
-          </h2>
-          <p className="mt-4 text-center text-[16px] leading-relaxed text-ink/80">
-            {DECLINE_COPY[decline].body}
-          </p>
-          <button
-            type="button"
-            onClick={goBack}
-            className="mt-6 text-[13px] text-mute underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            Tapped the wrong one? Go back
-          </button>
+      <div key={`step-${step}-${fadeKey}`} className="quiz-step">
+        <div className="flex items-baseline justify-between gap-3 text-[13px]">
+          <p className="font-medium text-ink">Question {step} of 4</p>
+          <p className="font-medium text-mute">{progress}%</p>
         </div>
-      ) : (
-        <div key={`step-${step}-${fadeKey}`} className="quiz-step">
-          <div className="flex items-baseline justify-between gap-3 text-[13px]">
-            <p className="font-medium text-ink">Question {step} of 5</p>
-            <p className="font-medium text-mute">{progress}%</p>
-          </div>
-          <div
-            className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ececec]"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            aria-label={`Question ${step} of 5`}
-          >
-            <div className="h-full bg-ink transition-[width] duration-200" style={{ width: `${progress}%` }} />
-          </div>
+        <div
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ececec]"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-label={`Question ${step} of 4`}
+        >
+          <div className="h-full bg-ink transition-[width] duration-200" style={{ width: `${progress}%` }} />
+        </div>
 
-          <h2
-            id={headingId}
-            ref={headingRef}
-            tabIndex={-1}
-            className="mt-4 text-center text-[22px] leading-snug font-bold tracking-[-0.03em] outline-none"
-          >
-            {QUESTIONS[step - 1]}
-          </h2>
+        <h2
+          id={headingId}
+          ref={headingRef}
+          tabIndex={-1}
+          className="mt-4 text-center text-[22px] leading-snug font-bold tracking-[-0.03em] outline-none"
+        >
+          {QUESTIONS[step - 1]}
+        </h2>
 
-          {step === 1 && (
-            <OptionList
-              options={TYPES}
-              selected={flash ?? answers.type}
-              onSelect={chooseType}
+        {step === 1 && (
+          <OptionList
+            options={TYPES}
+            selected={flash ?? answers.type}
+            onSelect={chooseType}
+          />
+        )}
+
+        {step === 2 && (
+          <OptionList
+            options={REVENUE}
+            selected={flash ?? answers.revenue}
+            onSelect={chooseRevenue}
+          />
+        )}
+
+        {step === 3 && (
+          <div className="mt-5">
+            <label htmlFor="quiz-zip" className="block text-[13px] font-medium">
+              Your shop or home base ZIP
+            </label>
+            <input
+              ref={zipRef}
+              id="quiz-zip"
+              name="zip"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              maxLength={5}
+              value={answers.zip}
+              onChange={(e) => void onZipChange(e.target.value)}
+              aria-invalid={zipError}
+              aria-describedby={zipError ? zipErrorId : undefined}
+              className="mt-2 h-[52px] w-full rounded-xl border-[1.5px] border-line bg-paper px-4 text-[16px] outline-none focus-visible:border-ink"
             />
-          )}
-
-          {step === 2 && (
+            {zipError && (
+              <p id={zipErrorId} className="mt-2 text-[13px] text-ink">
+                Add your 5-digit ZIP first. We only work in the US.
+              </p>
+            )}
+            <p className="mt-5 text-[15px] font-medium">How far will you drive for a job?</p>
             <OptionList
-              options={REVENUE}
-              selected={flash ?? answers.revenue}
-              onSelect={chooseRevenue}
+              options={RADIUS}
+              selected={flash ?? answers.radius}
+              onSelect={chooseRadius}
+              className="mt-3"
             />
-          )}
+          </div>
+        )}
 
-          {step === 3 && (
-            <div className="mt-5">
-              <label htmlFor="quiz-zip" className="block text-[13px] font-medium">
-                Your shop or home base ZIP
-              </label>
+        {step === 4 && (
+          <form className="relative mt-3" onSubmit={(e) => void submit(e)} noValidate>
+            <p className="text-center text-[15px] leading-snug text-ink/75">
+              Next, you&apos;ll pick a time. It&apos;s 20 minutes on Google Meet.
+            </p>
+
+            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+              <label htmlFor="quiz-website">Website</label>
               <input
-                ref={zipRef}
-                id="quiz-zip"
-                name="zip"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                maxLength={5}
-                value={answers.zip}
-                onChange={(e) => void onZipChange(e.target.value)}
-                aria-invalid={zipError}
-                aria-describedby={zipError ? zipErrorId : undefined}
-                className="mt-2 h-[52px] w-full rounded-xl border-[1.5px] border-line bg-paper px-4 text-[16px] outline-none focus-visible:border-ink"
-              />
-              {zipError && (
-                <p id={zipErrorId} className="mt-2 text-[13px] text-ink">
-                  Add your 5-digit ZIP first. We only work in the US.
-                </p>
-              )}
-              <p className="mt-5 text-[15px] font-medium">How far will you drive for a job?</p>
-              <OptionList
-                options={RADIUS}
-                selected={flash ?? answers.radius}
-                onSelect={chooseRadius}
-                className="mt-3"
+                id="quiz-website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={answers.website}
+                onChange={(e) => setAnswers((a) => ({ ...a, website: e.target.value }))}
               />
             </div>
-          )}
 
-          {step === 4 && (
-            <>
-              <OptionList
-                options={PACK_OPTIONS}
-                selected={flash ?? answers.pack}
-                onSelect={choosePack}
+            <Field
+              ref={nameRef}
+              id="quiz-name"
+              label="Full name"
+              autoComplete="name"
+              value={answers.name}
+              error={nameError ? "Add your name." : undefined}
+              errorId={nameErrorId}
+              onChange={(name) => {
+                setAnswers((a) => ({ ...a, name }));
+                if (nameError) setNameError(false);
+              }}
+            />
+            <Field
+              ref={emailRef}
+              id="quiz-email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              value={answers.email}
+              error={emailError ? "That email doesn't look right." : undefined}
+              errorId={emailErrorId}
+              onChange={(email) => {
+                setAnswers((a) => ({ ...a, email }));
+                if (emailError) setEmailError(false);
+              }}
+            />
+            <Field
+              ref={phoneRef}
+              id="quiz-phone"
+              label="Mobile number"
+              type="tel"
+              autoComplete="tel"
+              value={answers.phone}
+              error={phoneError ? "Add a 10-digit US number." : undefined}
+              errorId={phoneErrorId}
+              onChange={(phone) => {
+                setAnswers((a) => ({ ...a, phone }));
+                if (phoneError) setPhoneError(false);
+              }}
+            />
+
+            <label className="mt-4 flex items-start gap-3 text-[13px] leading-snug text-ink/80">
+              <input
+                type="checkbox"
+                checked={answers.smsConsent}
+                onChange={(e) => setAnswers((a) => ({ ...a, smsConsent: e.target.checked }))}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
               />
-              <p className="mt-4 text-center text-[13px] text-mute">You&apos;re not buying anything here.</p>
-            </>
-          )}
+              <span>Text me about my call too. Message and data rates may apply. Reply STOP to opt out.</span>
+            </label>
 
-          {step === 5 && (
-            <form className="relative mt-3" onSubmit={(e) => void submit(e)} noValidate>
-              <p className="text-center text-[15px] leading-snug text-ink/75">
-                Next, you&apos;ll pick a time. It&apos;s 20 minutes on Google Meet.
-              </p>
+            <button
+              type="submit"
+              disabled={sending}
+              className="btn mt-5 inline-flex h-14 w-full items-center justify-center bg-ink px-8 text-[15px] font-medium text-paper disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              {sending ? "Opening the calendar…" : "Pick a time"}
+            </button>
 
-              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-                <label htmlFor="quiz-website">Website</label>
-                <input
-                  id="quiz-website"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={answers.website}
-                  onChange={(e) => setAnswers((a) => ({ ...a, website: e.target.value }))}
-                />
-              </div>
-
-              <Field
-                ref={nameRef}
-                id="quiz-name"
-                label="Full name"
-                autoComplete="name"
-                value={answers.name}
-                error={nameError ? "Add your name." : undefined}
-                errorId={nameErrorId}
-                onChange={(name) => {
-                  setAnswers((a) => ({ ...a, name }));
-                  if (nameError) setNameError(false);
-                }}
-              />
-              <Field
-                ref={emailRef}
-                id="quiz-email"
-                label="Email"
-                type="email"
-                autoComplete="email"
-                value={answers.email}
-                error={emailError ? "That email doesn't look right." : undefined}
-                errorId={emailErrorId}
-                onChange={(email) => {
-                  setAnswers((a) => ({ ...a, email }));
-                  if (emailError) setEmailError(false);
-                }}
-              />
-              <Field
-                ref={phoneRef}
-                id="quiz-phone"
-                label="Mobile number"
-                type="tel"
-                autoComplete="tel"
-                value={answers.phone}
-                error={phoneError ? "Add a 10-digit US number." : undefined}
-                errorId={phoneErrorId}
-                onChange={(phone) => {
-                  setAnswers((a) => ({ ...a, phone }));
-                  if (phoneError) setPhoneError(false);
-                }}
-              />
-
-              <label className="mt-4 flex items-start gap-3 text-[13px] leading-snug text-ink/80">
-                <input
-                  type="checkbox"
-                  checked={answers.smsConsent}
-                  onChange={(e) => setAnswers((a) => ({ ...a, smsConsent: e.target.checked }))}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
-                />
-                <span>Text me about my call too. Message and data rates may apply. Reply STOP to opt out.</span>
-              </label>
-
-              <button
-                type="submit"
-                disabled={sending}
-                className="btn mt-5 inline-flex h-14 w-full items-center justify-center bg-ink px-8 text-[15px] font-medium text-paper disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                {sending ? "Opening the calendar…" : "Pick a time"}
-              </button>
-
-              {submitError && (
-                <p id={submitErrorId} className="mt-3 text-[13px] leading-snug">
-                  That didn&apos;t go through. Try again, or{" "}
-                  <Link href="/book" className="underline underline-offset-4">
-                    go straight to the calendar
-                  </Link>
-                  .
-                </p>
-              )}
-
-              <p className="mt-4 text-[12px] leading-relaxed text-mute">
-                We&apos;ll call or email you about this request. See our{" "}
-                <Link href="/privacy-policy" className="underline underline-offset-4">
-                  Privacy Policy
-                </Link>{" "}
-                and{" "}
-                <Link href="/sms-terms" className="underline underline-offset-4">
-                  SMS Terms
+            {submitError && (
+              <p id={submitErrorId} className="mt-3 text-[13px] leading-snug">
+                That didn&apos;t go through. Try again, or{" "}
+                <Link href="/book" className="underline underline-offset-4">
+                  go straight to the calendar
                 </Link>
                 .
               </p>
-            </form>
-          )}
+            )}
 
-          {step > 1 && (
-            <button
-              type="button"
-              onClick={goBack}
-              className="mt-4 text-[13px] text-mute underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              Back
-            </button>
-          )}
-        </div>
-      )}
+            <p className="mt-4 text-[12px] leading-relaxed text-mute">
+              We&apos;ll call or email you about this request. See our{" "}
+              <Link href="/privacy-policy" className="underline underline-offset-4">
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/sms-terms" className="underline underline-offset-4">
+                SMS Terms
+              </Link>
+              .
+            </p>
+          </form>
+        )}
+
+        {step > 1 && (
+          <button
+            type="button"
+            onClick={goBack}
+            className="mt-4 text-[13px] text-mute underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Back
+          </button>
+        )}
+      </div>
     </div>
   );
 }
