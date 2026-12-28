@@ -26,7 +26,7 @@ const steps = [
 const pillars = [
   {
     title: "Only pay per qualified lead.",
-    body: "You pay for homeowners who want new floors. Pricing is covered on the call.",
+    body: "You pay for homeowners who want new floors, sent only to you.",
   },
   {
     title: "Zero ad spend, retainer, or contract.",
