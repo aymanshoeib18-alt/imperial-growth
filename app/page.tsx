@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import FlooringHome from "@/components/FlooringHome";
 
-const title = "Imperial Growth | Flooring Leads, $100 Each";
+const title = "Imperial Growth | Flooring Contractors: Pay Per Qualified Lead";
 const description =
-  "Homeowners in your area who want new floors, sent only to you. $100 a lead. No retainer, no ad spend, no contract.";
+  "Homeowners in your area who want new floors, sent only to you. Only pay per qualified lead. No ad spend, no retainer, no contract.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

@@ -1,8 +1,8 @@
 import { after, NextResponse } from "next/server";
 import { ATTRIBUTION_KEYS } from "@/lib/attribution";
 import {
-  declineReason, isEmail, isUsPhone, isZip,
-  PACK_OPTIONS, RADIUS, REVENUE, TYPES, type Option,
+  isEmail, isUsPhone, isZip,
+  RADIUS, REVENUE, TYPES, type Option,
 } from "@/lib/quiz";
 
 const pick = (opts: Option[], v: unknown) => opts.find((o) => o.value === v)?.value;
@@ -18,20 +18,18 @@ export async function POST(req: Request) {
   const type = pick(TYPES, b.type);
   const revenue = pick(REVENUE, b.revenue);
   const radius = pick(RADIUS, b.radius);
-  const pack = pick(PACK_OPTIONS, b.pack);
   const zip = text(b.zip, 5);
   const name = text(b.name, 120);
   const email = text(b.email);
   const phone = text(b.phone, 30);
 
-  if (!type || !revenue || !radius || !pack || !isZip(zip) || !name || !isEmail(email) || !isUsPhone(phone))
+  if (!type || !revenue || !radius || !isZip(zip) || !name || !isEmail(email) || !isUsPhone(phone))
     return NextResponse.json({ ok: false }, { status: 400 });
-  if (declineReason({ type, revenue })) return NextResponse.json({ ok: false }, { status: 422 });
 
   const lead: Record<string, string> = {
     full_name: name, email, phone, niche: "flooring",
     business_type: type, monthly_revenue: revenue,
-    service_zip: zip, service_radius: radius, lead_pack: pack,
+    service_zip: zip, service_radius: radius,
     sms_consent: b.smsConsent === true ? "Yes" : "No",
   };
   for (const k of ATTRIBUTION_KEYS) {

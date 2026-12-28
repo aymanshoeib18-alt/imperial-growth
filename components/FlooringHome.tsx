@@ -4,23 +4,37 @@ import Footer from "./Footer";
 import ApplyButton from "./ApplyButton";
 import StickyCta from "./StickyCta";
 import QuizCard from "./QuizCard";
-import { PACKS } from "@/lib/quiz";
 
 const WRAP = "mx-auto w-full max-w-[1152px] px-5 lg:px-8";
 const PAD = "py-14 lg:py-20";
 
 const steps = [
   {
-    title: "Pick your pack.",
-    body: "Choose 20, 30 or 50 leads and tell us where you install.",
+    title: "Claim your area.",
+    body: "Tell us the cities or zip codes you install in — we only work with one contractor per area.",
   },
   {
     title: "We run the ads.",
-    body: "Homeowners in your area ask for a flooring estimate. We make the ads and manage them.",
+    body: "Homeowners in your area request a flooring estimate. We build, run, and pay for the ads.",
   },
   {
-    title: "You get the lead.",
-    body: "Name, number and what they need, sent to you as each one comes in. You call and book the estimate.",
+    title: "You get exclusive leads.",
+    body: "Name, number, and project details sent straight to you — never shared with other contractors. You only pay per qualified lead.",
+  },
+];
+
+const pillars = [
+  {
+    title: "Only pay per qualified lead.",
+    body: "You pay for homeowners who want new floors. Pricing is covered on the call.",
+  },
+  {
+    title: "Zero ad spend, retainer, or contract.",
+    body: "We run the ads in your area. You don't pay for ad spend, and there's nothing monthly to sign.",
+  },
+  {
+    title: "Exclusive leads, never shared.",
+    body: "Each lead goes to one contractor. This is not a shared lead site like Angi or Thumbtack.",
   },
 ];
 
@@ -38,16 +52,20 @@ const faqs = [
     a: "No. Each lead goes to one contractor. If it's yours, it's only yours.",
   },
   {
-    q: "Why do I pay upfront?",
-    a: "Your pack covers the ads we run in your area. There's no separate ad bill and nothing monthly.",
+    q: "Do I pay for ad spend?",
+    a: "No. We run and pay for the ads in your area. You only pay per qualified lead. No retainer, no contract.",
+  },
+  {
+    q: "Is this like Angi or Thumbtack?",
+    a: "No. Those sites sell the same homeowner to several contractors. We send each lead only to you.",
   },
   {
     q: "How fast will I get my leads?",
-    a: "They come in one at a time, not all at once. It depends on your area, so we'll talk timing on the call before you pay for anything.",
+    a: "They come in one at a time, not all at once. It depends on your area, so we'll talk timing on the call.",
   },
   {
     q: "What if a lead is bad?",
-    a: "We'll go over what counts as a lead, and what happens when one doesn't, before you buy.",
+    a: "We'll go over what counts as a qualified lead, and what happens when one doesn't, on the call.",
   },
   {
     q: "Do I have to be in the ads?",
@@ -79,10 +97,10 @@ export default function FlooringHome() {
                 className="mt-3 font-serif text-[34px] leading-[1.06] tracking-[-0.035em] text-balance lg:mt-5 lg:text-[60px] lg:leading-[1.02]"
               >
                 Get homeowners who want new floors.{" "}
-                <strong className="hero-price">$100 a lead.</strong>
+                <strong className="hero-offer">Only pay per qualified lead.</strong>
               </h1>
               <p className="mx-auto mt-2.5 max-w-xl text-[16px] leading-[1.45] text-pretty text-ink/80 lg:mx-0 lg:mt-4 lg:text-[18px]">
-                We run the ads in your area and send each lead only to you. No retainer, no ad spend, no contract. Just prepay for 20, 30 or 50 leads.
+                We run the ads in your area. You only pay per qualified lead, and you don&apos;t pay for ad spend — no retainer, no contract. Every lead is exclusive to you, never shared.
               </p>
               <p className="mt-2 text-[13px] text-mute">
                 Your call is with Ayman, who runs Imperial Growth with his partner Omar.
@@ -115,24 +133,25 @@ export default function FlooringHome() {
           </div>
         </section>
 
-        <section aria-labelledby="pricing-heading" className="grain bg-ink text-paper">
+        <section aria-labelledby="offer-heading" className="grain bg-ink text-paper">
           <div className={`${WRAP} ${PAD}`}>
             <h2
-              id="pricing-heading"
+              id="offer-heading"
               className="text-center font-serif text-[2rem] leading-[1.08] tracking-[-0.03em] text-balance lg:text-[2.75rem]"
             >
-              Prepaid packs. <em>That&apos;s the whole offer.</em>
+              This is not a <em>lead site.</em>
             </h2>
-            <ul data-reveal className="mx-auto mt-10 max-w-2xl border-t border-line-dark lg:mt-12">
-              {PACKS.map((n) => (
-                <li key={n} className="border-b border-line-dark py-5 font-serif text-[2rem] leading-none tracking-[-0.02em] lg:py-6 lg:text-[2.75rem]">
-                  {n} leads
+            <p data-reveal className="mx-auto mt-5 max-w-xl text-center text-[16px] leading-relaxed text-white/85 lg:text-lg">
+              You only pay per qualified lead. You don&apos;t pay for ad spend. You don&apos;t share leads.
+            </p>
+            <ul className="mx-auto mt-10 grid max-w-4xl gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-10">
+              {pillars.map((p, i) => (
+                <li key={p.title} data-reveal style={{ "--i": i } as CSSProperties}>
+                  <h3 className="font-serif text-[1.35rem] leading-tight">{p.title}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-white/80 lg:text-[17px]">{p.body}</p>
                 </li>
               ))}
             </ul>
-            <p data-reveal className="mx-auto mt-8 max-w-xl text-center text-[16px] leading-relaxed text-white/85 lg:text-lg">
-              Paid upfront. No retainer, no ad spend, no contract.
-            </p>
 
             <div data-reveal className="mx-auto mt-12 max-w-2xl border-t border-line-dark pt-10">
               <h3 className="text-center font-serif text-[1.5rem] leading-tight lg:text-[1.85rem]">
@@ -146,6 +165,12 @@ export default function FlooringHome() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div data-reveal className="mt-10 text-center">
+              <ApplyButton variant="light" to="section">
+                See if you qualify
+              </ApplyButton>
             </div>
           </div>
         </section>
@@ -192,7 +217,7 @@ export default function FlooringHome() {
               See if we can <em>get you leads.</em>
             </h2>
             <p data-reveal className="mx-auto mt-5 max-w-md text-[16px] leading-relaxed text-pretty lg:text-lg" style={{ "--i": 1 } as CSSProperties}>
-              Five quick questions, then pick a time for a 20-minute call.
+              Four quick questions, then pick a time for a 20-minute call.
             </p>
             <div data-reveal className="mt-8" style={{ "--i": 2 } as CSSProperties}>
               <ApplyButton variant="light" to="section">
