@@ -38,19 +38,20 @@ export async function POST(req: Request) {
   }
 
   // Runs after the reply, so the visitor never waits on the CRM.
-  after(() => sendToCrm(lead));
+  // Vercel signs a short-lived token for each run; the CRM checks it came from this site.
+  const token = req.headers.get("x-vercel-oidc-token");
+  after(() => sendToCrm(lead, token));
   return NextResponse.json({ ok: true });
 }
 
-async function sendToCrm(lead: Record<string, string>) {
+async function sendToCrm(lead: Record<string, string>, token: string | null) {
   const url = process.env.CRM_WEBHOOK_URL;
-  const secret = process.env.CRM_WEBHOOK_SECRET;
-  if (!url || !secret) return console.warn("quiz: CRM not configured, lead not sent");
+  if (!url || !token) return console.warn(`quiz: lead not sent, missing ${url ? "Vercel token" : "CRM_WEBHOOK_URL"}`);
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const res = await fetch(url, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-webhook-secret": secret },
+        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify(lead),
         signal: AbortSignal.timeout(10_000),
       });
