@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import PayPerLeadPage from "@/components/PayPerLeadPage";
+import FlooringHome from "@/components/FlooringHome";
 
-// Homepage: pay-per-lead for flooring contractors (matches the flooring ads).
-const title = "Imperial Growth | Flooring Contractors: Pay Per Qualified Lead";
+const title = "Imperial Growth | Flooring Leads, $100 Each";
 const description =
-  "Exclusive flooring leads, never shared. We pay for the ads, you pay only for the leads you get. $0 retainer, $0 ad spend, no contract.";
+  "Homeowners in your area who want new floors, sent only to you. $100 a lead. No retainer, no ad spend, no contract.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -15,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <PayPerLeadPage />;
+  return <FlooringHome />;
 }
